@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Anniversary Lio ❤️</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(135deg,#ff7aa2,#ffb6c1);color:#fff;overflow:hidden}
+.bg span{position:fixed;bottom:-30px;font-size:18px;animation:up 10s linear infinite;opacity:.8}
+@keyframes up{to{transform:translateY(-120vh)}}
+.card{max-width:760px;margin:6vh auto;background:rgba(255,255,255,.12);padding:30px;border-radius:20px;text-align:center;backdrop-filter:blur(8px)}
+button{padding:12px 24px;border:none;border-radius:30px;cursor:pointer;margin:10px}
+#yes{background:#fff;color:#e91e63}#no{background:#e91e63;color:#fff;position:absolute}
+.hidden{display:none}
+.gallery img{width:160px;height:160px;object-fit:cover;border-radius:16px;margin:8px}
+</style></head>
+<body>
+<audio id="music" loop><source src="dinner.mp3" type="audio/mpeg"></audio>
+<div class="bg"></div>
+<div class="card">
+<div id="p1">
+<h1>Hi, Lio ❤️</h1>
+<p>Klik tombol di bawah ya 😊</p>
+<button id="open">Open</button>
+</div>
+<div id="p2" class="hidden">
+<h1>Happy Anniversary ❤️</h1>
+<p>Terima kasih sudah hadir di hidup aku.<br>Terima kasih sudah selalu ada di setiap cerita kita.</p>
+<div class="gallery">
+<img src="foto1.jpg"><img src="foto2.jpg"><img src="foto3.jpg">
+</div>
+<h2 id="cd"></h2>
+<p><b>Mau nggak kamu dinner bareng aku buat ngerayain anniversary kita?</b><br>📅17 Agustus 2026<br>🕛12.00 WIB</p>
+<div style="height:120px;position:relative">
+<button id="yes">YES ❤️</button><button id="no">NO 🙈</button></div>
+</div>
+<div id="p3" class="hidden">
+<h1>YAY! 🎉</h1><p>Aku nggak sabar ketemu kamu siang ini ❤️<br>I love you.</p>
+</div></div>
+<script>
+for(let i=0;i<40;i++){let s=document.createElement('span');s.innerHTML='❤️';s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*10+'s';document.querySelector('.bg').appendChild(s);}
+open.onclick=()=>{music.play();p1.classList.add('hidden');p2.classList.remove('hidden');}
+no.onmouseover=()=>{no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-80)+'px';}
+yes.onclick=()=>{p2.classList.add('hidden');p3.classList.remove('hidden');for(let i=0;i<100;i++){let h=document.createElement('div');h.innerHTML='💖';h.style.position='fixed';h.style.left=Math.random()*100+'vw';h.style.top='-20px';h.style.transition='4s';document.body.appendChild(h);setTimeout(()=>h.style.top='100vh',20);setTimeout(()=>h.remove(),4200);}}
+const t=new Date("2026-08-17T12:00:00").getTime();
+setInterval(()=>{let d=t-Date.now();if(d<0)return;let D=Math.floor(d/86400000),H=Math.floor(d%86400000/3600000),M=Math.floor(d%3600000/60000);cd.textContent=`⏳ ${D} Hari ${H} Jam ${M} Menit Lagi`;},1000);
+</script></body></html>
